@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { CityProvider } from "@/components/CityProvider";
+import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Vercel Next.js Demo";
-
 export const metadata: Metadata = {
-  title: appName,
-  description: "Next.js demo app ready for Vercel deployment with GitHub Actions and Environment Variables",
+  title: "CinePulse — Book Movie Tickets, IMAX & Theatre Shows",
+  description:
+    "Modern full-stack movie ticket booking platform built with Next.js, React, Node.js, and MongoDB for Vercel.",
 };
 
 export default function RootLayout({
@@ -15,7 +16,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <CityProvider>
+          <Navbar />
+          <div className="app-shell">{children}</div>
+          <footer className="site-footer">
+            <div className="container-wide footer-inner">
+              <div className="footer-brand">
+                <span className="brand-mark-sm">CP</span>
+                <div>
+                  <strong>CinePulse</strong>
+                  <p>Next.js • React 19 • Node.js API • MongoDB • Vercel</p>
+                </div>
+              </div>
+              <p className="footer-note">
+                Instant M-Tickets • Live Seat Locking • Zero Queue Checkout
+              </p>
+            </div>
+          </footer>
+        </CityProvider>
+      </body>
     </html>
   );
 }
