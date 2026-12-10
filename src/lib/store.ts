@@ -551,6 +551,25 @@ export async function getBookingByCode(
   );
 }
 
+export async function listShowtimesForCity(
+  city: CityName,
+  date?: string
+): Promise<Showtime[]> {
+  const targetDate = date || getUpcomingDates(1)[0].date;
+  const { db } = await getMongoDb();
+  if (db) {
+    await ensureMongoSeeded(db);
+    const docs = await db
+      .collection<Showtime>("showtimes")
+      .find({ city, date: targetDate })
+      .toArray();
+    return docs.map((d) => stripId(d) as Showtime);
+  }
+  return getMemoryStore().showtimes.filter(
+    (s) => s.city === city && s.date === targetDate
+  );
+}
+
 export async function cancelBooking(
   bookingCode: string
 ): Promise<{ ok: boolean; booking?: Booking; error?: string }> {

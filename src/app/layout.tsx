@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AiChatbot } from "@/components/AiChatbot";
 import { CityProvider } from "@/components/CityProvider";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({
               </p>
             </div>
           </footer>
+          <AiChatbot />
         </CityProvider>
       </body>
     </html>
